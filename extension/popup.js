@@ -23,7 +23,7 @@ async function getJSON(url) {
 async function search() {
   const my = ++searchId; // a newer search wins over a slower older one
   const hours = +$("hours").value, sure = +$("sure").value, topic = $("topic").value;
-  store.set({ prefs: { hours, sure, topic } });
+  store.set({ prefs: { hours, sure, topic, sort: $("sort").value } });
   $("footer-odds").textContent = `${Math.round(sure * 100)}% likely still loses ${Math.round((1 - sure) * 100)} times in 100.`;
   $("status").textContent = "Looking through Polymarket...";
   const now = new Date(), end = new Date(now.getTime() + hours * 3600e3);
@@ -48,7 +48,7 @@ async function search() {
   }
   if (my !== searchId) return;
   const raw = all.map(m => toPick(m)).filter(p => p && p.chance >= sure);
-  picks = raw.filter(p => keep(p, sure)).sort((a, b) => b.chance - a.chance || a.endsMs - b.endsMs);
+  picks = sortPicks(raw.filter(p => keep(p, sure)), $("sort").value);
   const decided = raw.filter(p => p.buy > MAX_BUY).length;
   const late = raw.filter(p => p.buy <= MAX_BUY && p.endsMs <= MIN_LEFT_MS).length;
   $("status").textContent = [
@@ -142,7 +142,7 @@ function render(fetchRooms = true) {
   }
   items.forEach(p => list.append(card(p, savedIds.has(p.id))));
   // Combo: check the top candidates so legs nobody is selling get swapped out.
-  if (fetchRooms) loadRooms(tab === "combo" ? picks.slice(0, 25) : items);
+  if (fetchRooms) loadRooms(tab === "combo" ? sortPicks(picks, "sure").slice(0, 25) : items);
 }
 
 async function savePick(p) {
@@ -185,7 +185,7 @@ function renderMine(list) {
 }
 
 function askClaude() {
-  const list = (tab === "combo" ? picks.slice(0, 20) : shown()).slice(0, 15);
+  const list = (tab === "combo" ? sortPicks(picks, "sure") : shown()).slice(0, 15); // combo always uses the surest
   if (!list.length) return;
   $("ask").disabled = true;
   chrome.runtime.sendMessage({
@@ -209,12 +209,18 @@ document.querySelectorAll(".tabs button").forEach(b => b.onclick = async () => {
 $("search").onclick = search;
 $("ask").onclick = askClaude;
 $("legs").onchange = $("stake").oninput = () => render(false);
+$("sort").onchange = async () => {
+  picks = sortPicks(picks, $("sort").value);
+  const { prefs = {} } = await store.get("prefs");
+  store.set({ prefs: { ...prefs, sort: $("sort").value } });
+  render();
+};
 
 (async () => {
   const s = await store.get(["prefs", "ai", "mine", "aiStatus", "aiBusy"]);
   ai = s.ai || {}; mine = s.mine || [];
   $("ai-status").textContent = s.aiStatus || "";
   $("ask").disabled = !!s.aiBusy;
-  if (s.prefs) { $("hours").value = s.prefs.hours; $("sure").value = s.prefs.sure; $("topic").value = s.prefs.topic; }
+  if (s.prefs) { $("hours").value = s.prefs.hours; $("sure").value = s.prefs.sure; $("topic").value = s.prefs.topic; $("sort").value = s.prefs.sort || "sure"; }
   search();
 })();

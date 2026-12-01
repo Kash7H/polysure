@@ -33,4 +33,7 @@ assert.equal(L.result({ closed: true, outcomePrices: '["0","1"]' }, 0), "lost");
 assert.equal(L.result({ closed: false }, 0), "waiting");
 assert.equal(L.result({ closed: true, outcomePrices: '["0.5","0.5"]' }, 0), "refunded");
 assert.deepEqual(L.combo(picks, 2, {}, { 5: null }).legs.map(p => p.id), ["5", "1"], "unknown room is not 'nobody selling'");
+const s = [{ id: "a", chance: 0.99, buy: 0.99, endsMs: 1 }, { id: "b", chance: 0.91, buy: 0.92, endsMs: 1 }];
+assert.deepEqual(L.sortPicks(s, "sure").map(p => p.id), ["a", "b"]);
+assert.deepEqual(L.sortPicks(s, "pay").map(p => p.id), ["b", "a"], "best payout = cheapest price first");
 console.log("logic ok");

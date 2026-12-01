@@ -43,6 +43,12 @@ function keep(p, sure) {
 
 function payout(stake, buy) { return stake / buy; }
 
+// "sure": likeliest first. "pay": biggest win for the money first (within the chosen odds).
+function sortPicks(picks, mode) {
+  const by = mode === "pay" ? (a, b) => a.buy - b.buy : (a, b) => b.chance - a.chance;
+  return [...picks].sort((a, b) => by(a, b) || a.endsMs - b.endsMs);
+}
+
 // Best N picks from different events (same-event picks win or lose together).
 function combo(picks, n, ai = {}, rooms = {}) {
   const seen = new Set(), legs = [];
@@ -85,4 +91,4 @@ function endsIn(ms) {
 const money = x => "$" + (x >= 100 ? Math.round(x).toLocaleString("en-US") : x.toFixed(2));
 const pct = x => (x * 100).toFixed(x > 0.99 ? 1 : 0) + "%";
 
-if (typeof module !== "undefined") module.exports = { toPick, keep, payout, combo, room, result, endsIn, money, pct, MAX_BUY, MIN_LEFT_MS };
+if (typeof module !== "undefined") module.exports = { toPick, keep, payout, sortPicks, combo, room, result, endsIn, money, pct, MAX_BUY, MIN_LEFT_MS };

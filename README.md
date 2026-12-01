@@ -7,6 +7,7 @@ A free, open-source Chrome extension that finds the surest Polymarket picks endi
 - **Combo**: picks the best 2–6 from different events and shows the chance they *all* win, plus what you'd win betting on each.
 - **Ask Claude**: Claude reads each market's rules and says *looks safe*, *be careful* or *skip it*, with one plain sentence on why. It runs on **your own Claude subscription** through the `claude` command, so there's no API key and no extra cost.
 - **My picks**: save picks and see later how many actually won.
+- **Show first**: *Surest* (likeliest first) or *Best payout* (biggest win for your bet, still above your odds pick).
 - Topic filter: sports, crypto, politics, and more.
 
 Polysure only reads public Polymarket data. It never places bets and never touches your wallet.
