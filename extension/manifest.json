@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Polysure",
+  "version": "1.0.0",
+  "description": "Find the surest Polymarket picks ending soon, in plain words. Optional Claude check runs on your own Claude subscription.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw+IjvzNBwUt+DjcBN2oLwMnBd8lF+u/I/3aB7fVUSwHMpDSaHL7xprJkjUYHfurDd6kmeUEjVxj/x0hltaG5WBAjaj6gTAmuLIk2+QCo2C65WCtNhpKwQVHzValTuPNIxEAivfBlQl1GSM+ki4ppV8/FWIjteyCFGmb3DDHGL+/mS4B53r6ymgHzFUnNEw1k1G2ES6O5LyO1+Czll+3ZoFJY8X8Zz+C9CO8Ub0c10DC4F4gqday4HYd2lTJY7X18CAM1KU3KxYOdbAXmftNSPQNngKOeIZXxSgjYSnj3h6WwiapMhvFBnJvSd1gf+G3SfU+X87lfzFSMI0VxLSz5QQIDAQAB",
+  "action": { "default_popup": "popup.html", "default_title": "Polysure" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "nativeMessaging"],
+  "host_permissions": ["https://gamma-api.polymarket.com/*", "https://clob.polymarket.com/*"]
+}
